@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ target_label }}{% endblock %}
+
+{% block content %}
+  <h1>{{ target_label }}</h1>
+  <p class="hint">Author: <strong>{{ msg.sender }}</strong> · Posted: {{ msg.created_at }}</p>
+  <blockquote class="preview-quote">{{ msg.text }}</blockquote>
+
+  <form class="stack-form" method="post">
+    <label>
+      Enter original sender name to confirm deletion:
+      <input type="text" name="sender" maxlength="15" required>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">Confirm Delete</button>
+      <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

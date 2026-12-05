@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ heading_label }}{% endblock %}
+
+{% block content %}
+  <h1>{{ heading_label }}</h1>
+
+  <form class="stack-form" method="post">
+    <label>
+      Confirm Original Sender Name:
+      <input type="text" name="sender" maxlength="15" required>
+    </label>
+
+    <label>
+      Subject (max 100 chars):
+      <input type="text" name="subject" maxlength="100" value="{{ request.form.get('subject', msg.subject) }}" required>
+    </label>
+
+    <label>
+      Message:
+      <textarea name="text" rows="6" required>{{ request.form.get('text', msg.text) }}</textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">Save Changes</button>
+      <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

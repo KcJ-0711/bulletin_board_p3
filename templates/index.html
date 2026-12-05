@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Bulletin Board — Part 2{% endblock %}
+
+{% block content %}
+  <h1>Threaded Messages</h1>
+
+  <form class="search-form" method="get" action="{{ url_for('index') }}">
+    <label>
+      Subject:
+      <input type="text" name="subject" value="{{ subject_q }}" placeholder="Search subject...">
+    </label>
+    <label>
+      Sender:
+      <input type="text" name="sender" value="{{ sender_q }}" placeholder="Search sender...">
+    </label>
+    <button type="submit">Search</button>
+    {% if subject_q or sender_q %}
+      <a class="link-muted" href="{{ url_for('search') }}">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if entries %}
+    <div class="message-list">
+      {% for entry in entries %}
+        {% set m = entry.msg %}
+        <article class="msg-card" style="margin-left: {{ entry.depth * 24 }}px;">
+          <div class="msg-header">
+            <span class="msg-id">#{{ m.id }}</span>
+            <strong class="msg-subject">{{ m.subject }}</strong>
+            {% if m.reply_to %}
+              <span class="msg-reply-tag">Reply to #{{ m.reply_to }}</span>
+            {% endif %}
+          </div>
+          <div class="msg-meta">
+            By <strong>{{ m.sender }}</strong> · {{ m.created_at }}
+          </div>
+          <p class="msg-body">{{ m.text }}</p>
+          <div class="msg-actions">
+            <a href="{{ url_for('reply_message', msg_id=m.id) }}">Reply</a>
+            <a href="{{ url_for('edit_message', msg_id=m.id) }}">Edit</a>
+            <a href="{{ url_for('delete_message', msg_id=m.id) }}">Delete</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">No messages match the current view.</p>
+  {% endif %}
+{% endblock %}
