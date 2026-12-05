@@ -1,21 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Bulletin Board — Part 2{% endblock %}
+{% block title %}Bulletin Board — Part 3{% endblock %}
 
 {% block content %}
   <h1>Threaded Messages</h1>
 
-  <form class="search-form" method="get" action="{{ url_for('index') }}">
+  <form class="search-form" method="get" action="{{ url_for('search') }}">
     <label>
       Subject:
       <input type="text" name="subject" value="{{ subject_q }}" placeholder="Search subject...">
     </label>
     <label>
       Sender:
-      <input type="text" name="sender" value="{{ sender_q }}" placeholder="Search sender...">
+      <input type="text" name="sender" value="{{ sender_q }}" placeholder="Search username...">
     </label>
+    <label>
+      Tag:
+      <input type="text" name="tag" value="{{ tag_q }}" placeholder="e.g. sql" list="tag-suggestions">
+    </label>
+    <datalist id="tag-suggestions">
+      {% for t in all_tags %}
+        <option value="{{ t }}">
+      {% endfor %}
+    </datalist>
     <button type="submit">Search</button>
-    {% if subject_q or sender_q %}
-      <a class="link-muted" href="{{ url_for('search') }}">Clear</a>
+    {% if subject_q or sender_q or tag_q %}
+      <a class="link-muted" href="{{ url_for('index') }}">Clear</a>
     {% endif %}
   </form>
 
@@ -30,11 +39,29 @@
             {% if m.reply_to %}
               <span class="msg-reply-tag">Reply to #{{ m.reply_to }}</span>
             {% endif %}
+            <span class="score-badge">Score: {{ m.score }}</span>
           </div>
+
           <div class="msg-meta">
             By <strong>{{ m.sender }}</strong> · {{ m.created_at }}
           </div>
+
           <p class="msg-body">{{ m.text }}</p>
+
+          {% if m.tags %}
+            <div class="tag-row">
+              {% for tag in m.tags %}
+                <a class="tag-pill" href="{{ url_for('search', tag=tag) }}">#{{ tag }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <form class="vote-form" method="post" action="{{ url_for('vote_message', msg_id=m.id) }}">
+            <input type="text" name="voter" maxlength="20" placeholder="Voter username" required>
+            <button type="submit" name="vote_value" value="1">Upvote (+1)</button>
+            <button type="submit" name="vote_value" value="-1" class="btn-secondary">Downvote (-1)</button>
+          </form>
+
           <div class="msg-actions">
             <a href="{{ url_for('reply_message', msg_id=m.id) }}">Reply</a>
             <a href="{{ url_for('edit_message', msg_id=m.id) }}">Edit</a>

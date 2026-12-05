@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Analytics & Queries — Bulletin Board{% endblock %}
+
+{% block content %}
+  <h1>Bulletin Board Analytics</h1>
+
+  <section class="stats-section">
+    <h2>1. Top 5 Most Upvoted Messages</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Subject</th>
+          <th>Sender</th>
+          <th>Net Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in top_upvoted %}
+          <tr>
+            <td>#{{ row.id }}</td>
+            <td>{{ row.subject }}</td>
+            <td>{{ row.sender }}</td>
+            <td>{{ row.net_score }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No messages yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stats-section">
+    <h2>2. Messages per Tag</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Message Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in messages_per_tag %}
+          <tr>
+            <td>#{{ row.tag_name }}</td>
+            <td>{{ row.message_count }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="2">No tags yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stats-section">
+    <h2>3. Most Active Users (Top 5)</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Messages Posted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in most_active_users %}
+          <tr>
+            <td>{{ row.username }}</td>
+            <td>{{ row.messages_posted }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="2">No users yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stats-section">
+    <h2>4. Threads with the Most Direct Replies (Top 5)</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Thread ID</th>
+          <th>Subject</th>
+          <th>Author</th>
+          <th>Direct Replies</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in top_threads %}
+          <tr>
+            <td>#{{ row.id }}</td>
+            <td>{{ row.subject }}</td>
+            <td>{{ row.sender }}</td>
+            <td>{{ row.direct_reply_count }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No top-level threads yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stats-section">
+    <h2>5. Users Who Have Never Voted</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Username</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in never_voted_users %}
+          <tr>
+            <td>#{{ row.id }}</td>
+            <td>{{ row.username }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="2">Every user has cast at least one vote.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

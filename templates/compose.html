@@ -10,18 +10,19 @@
   {% endif %}
 
   <form class="stack-form" method="post">
-    {% if parent_msg %}
-      <input type="hidden" name="reply_to" value="{{ parent_msg.id }}">
-    {% endif %}
-
     <label>
-      Sender Name (max 15 chars):
-      <input type="text" name="sender" maxlength="15" value="{{ request.form.get('sender', '') }}" required>
+      Sender Username (max 20 chars):
+      <input type="text" name="sender" maxlength="20" value="{{ request.form.get('sender', '') }}" required>
     </label>
 
     <label>
       Subject (max 100 chars):
       <input type="text" name="subject" maxlength="100" value="{{ request.form.get('subject', default_subject) }}" required>
+    </label>
+
+    <label>
+      Tags (comma or space separated, max 30 chars each):
+      <input type="text" name="tags" value="{{ request.form.get('tags', '') }}" placeholder="dbms, sql, flask">
     </label>
 
     <label>

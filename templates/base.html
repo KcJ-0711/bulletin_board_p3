@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Bulletin Board — Part 2{% endblock %}</title>
+  <title>{% block title %}Bulletin Board — Part 3{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,6 +12,7 @@
       <a class="brand" href="{{ url_for('index') }}">Bulletin Board</a>
       <nav class="nav-links">
         <a href="{{ url_for('index') }}">Board</a>
+        <a href="{{ url_for('stats') }}">Stats</a>
         <a class="btn" href="{{ url_for('post_message') }}">New Message</a>
       </nav>
     </div>

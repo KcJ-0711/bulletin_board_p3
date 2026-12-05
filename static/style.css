@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --bg: #0d1117;
@@ -14,7 +16,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -66,7 +68,8 @@ a:hover {
   gap: 14px;
 }
 
-.btn, button {
+.btn,
+button {
   background: var(--accent);
   color: #ffffff;
   border: none;
@@ -78,9 +81,20 @@ a:hover {
   cursor: pointer;
 }
 
-.btn:hover, button:hover {
+.btn:hover,
+button:hover {
   background: var(--accent-hover);
   text-decoration: none;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--border);
 }
 
 .flashes {
@@ -108,13 +122,26 @@ a:hover {
 .search-form {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  gap: 10px 14px;
+  align-items: flex-end;
   background: var(--surface);
-  padding: 12px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-bottom: 20px;
+}
+
+.search-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.search-form input[type="text"] {
+  width: 170px;
+  padding: 6px 9px;
 }
 
 .message-list {
@@ -133,7 +160,7 @@ a:hover {
 .msg-header {
   display: flex;
   gap: 8px;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
 }
 
@@ -151,6 +178,16 @@ a:hover {
   border-radius: 10px;
 }
 
+.score-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
 .msg-meta {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -160,6 +197,40 @@ a:hover {
 .msg-body {
   margin: 0 0 10px;
   white-space: pre-wrap;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tag-pill {
+  font-size: 0.8rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.vote-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.vote-form input[type="text"] {
+  width: 170px;
+  padding: 5px 8px;
+  font-size: 0.88rem;
+}
+
+.vote-form button {
+  padding: 5px 10px;
+  font-size: 0.85rem;
 }
 
 .msg-actions {
@@ -186,7 +257,8 @@ a:hover {
   font-size: 0.92rem;
 }
 
-input[type="text"], textarea {
+input[type="text"],
+textarea {
   font: inherit;
   padding: 8px 10px;
   background: var(--bg);
@@ -196,17 +268,15 @@ input[type="text"], textarea {
   width: 100%;
 }
 
-input[type="text"]::placeholder, textarea::placeholder {
+input[type="text"]::placeholder,
+textarea::placeholder {
   color: var(--text-muted);
 }
 
-input[type="text"]:focus, textarea:focus {
+input[type="text"]:focus,
+textarea:focus {
   outline: none;
   border-color: var(--accent-hover);
-}
-
-.search-form input[type="text"] {
-  width: auto;
 }
 
 .form-actions {
@@ -224,6 +294,44 @@ input[type="text"]:focus, textarea:focus {
   white-space: pre-wrap;
 }
 
-.hint, .empty-state, .link-muted {
+.stats-section {
+  margin-bottom: 28px;
+}
+
+.stats-section h2 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.data-table th {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.hint,
+.empty-state,
+.link-muted {
   color: var(--text-muted);
 }

@@ -6,13 +6,18 @@
 
   <form class="stack-form" method="post">
     <label>
-      Confirm Original Sender Name:
-      <input type="text" name="sender" maxlength="15" required>
+      Confirm Original Sender Username:
+      <input type="text" name="sender" maxlength="20" required>
     </label>
 
     <label>
       Subject (max 100 chars):
       <input type="text" name="subject" maxlength="100" value="{{ request.form.get('subject', msg.subject) }}" required>
+    </label>
+
+    <label>
+      Tags (comma or space separated):
+      <input type="text" name="tags" value="{{ request.form.get('tags', existing_tags) }}">
     </label>
 
     <label>
